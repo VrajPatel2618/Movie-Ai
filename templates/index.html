@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boss Advicer — Movies & Series</title>
+  <meta name="description" content="Boss Advicer: Discover top movies and TV series. Browse genres, search, find where to watch online or download." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cinzel:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════
+     NAVBAR
+═══════════════════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-logo">
+    <span class="logo-icon">🎬</span>
+    <span class="logo-text">Boss Advicer</span>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-tab="browse">🎭 Browse</button>
+    <button class="nav-tab" data-tab="series">📺 Series</button>
+    <button class="nav-tab" data-tab="trending">🔥 Trending</button>
+    <button class="nav-tab" data-tab="toprated">🏆 Top Rated</button>
+    <button class="nav-tab" data-tab="search">🔍 Search</button>
+  </div>
+
+  <div class="nav-search-mini">
+    <input type="text" id="navSearchInput" placeholder="Quick search…" />
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════
+     HERO BANNER
+═══════════════════════════════ -->
+<section class="hero" id="heroSection">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content" id="heroContent">
+    <div class="hero-badge">🔥 Featured Film</div>
+    <h1 class="hero-title" id="heroTitle">Loading…</h1>
+    <p class="hero-overview" id="heroOverview"></p>
+    <div class="hero-meta">
+      <span class="hero-rating" id="heroRating"></span>
+      <span class="hero-year"   id="heroYear"></span>
+    </div>
+    <div class="hero-actions">
+      <button class="btn-ghost"   id="heroWhere">📺 Where to Watch</button>
+      <button class="btn-ghost"   id="heroRefresh">↺ New Film</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════ -->
+<main class="main-content">
+
+  <!-- ── BROWSE MOVIES TAB ── -->
+  <section class="tab-pane active" id="tab-browse">
+    <div class="filters-bar">
+      <div class="filter-group">
+        <label>Genre</label>
+        <select id="genreSelect" class="filter-select"></select>
+      </div>
+      <div class="filter-group">
+        <label>Sort By</label>
+        <select id="sortSelect" class="filter-select">
+          <option value="popularity.desc">Popularity ↓</option>
+          <option value="vote_average.desc">Rating ↓</option>
+          <option value="release_date.desc">Newest First</option>
+          <option value="revenue.desc">Revenue ↓</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Min Rating &nbsp; <span class="range-val" id="ratingVal">5.0</span></label>
+        <input type="range" id="ratingSlider" min="0" max="10" step="0.5" value="5" class="slider" />
+      </div>
+      <div class="filter-group">
+        <label>Year Range</label>
+        <div class="year-range">
+          <input type="number" id="yearFrom" value="2000" min="1970" max="2025" class="year-input" />
+          <span>—</span>
+          <input type="number" id="yearTo"   value="2025" min="1970" max="2025" class="year-input" />
+        </div>
+      </div>
+      <div class="filter-group">
+        <label>🌍 Language</label>
+        <select id="langSelect" class="filter-select">
+          <option value="">🌐 All Languages</option>
+          <option value="hi">🇮🇳 Hindi (Bollywood)</option>
+          <option value="en">🇺🇸 English (Hollywood)</option>
+          <option value="ko">🇰🇷 Korean</option>
+          <option value="es">🇪🇸 Spanish</option>
+          <option value="ja">🇯🇵 Japanese</option>
+          <option value="fr">🇫🇷 French</option>
+          <option value="ta">🎬 Tamil</option>
+          <option value="te">🎬 Telugu</option>
+        </select>
+      </div>
+      <button class="btn-primary btn-fetch" id="btnFetch">🎬 Get Movies</button>
+    </div>
+    <div class="section-header">
+      <h2 class="section-title" id="browseTitle">Select a genre and click Get Movies</h2>
+    </div>
+    <div class="movie-grid" id="browseGrid"></div>
+    <div class="loader hidden" id="browseLoader"><div class="spinner"></div></div>
+  </section>
+
+  <!-- ── SERIES TAB ── -->
+  <section class="tab-pane hidden" id="tab-series">
+    <div class="filters-bar">
+      <div class="filter-group">
+        <label>Genre</label>
+        <select id="tvGenreSelect" class="filter-select"></select>
+      </div>
+      <div class="filter-group">
+        <label>Sort By</label>
+        <select id="tvSortSelect" class="filter-select">
+          <option value="popularity.desc">Popularity ↓</option>
+          <option value="vote_average.desc">Rating ↓</option>
+          <option value="first_air_date.desc">Newest First</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label>Min Rating &nbsp; <span class="range-val" id="tvRatingVal">5.0</span></label>
+        <input type="range" id="tvRatingSlider" min="0" max="10" step="0.5" value="5" class="slider" />
+      </div>
+      <div class="filter-group">
+        <label>Year Range</label>
+        <div class="year-range">
+          <input type="number" id="tvYearFrom" value="2000" min="1970" max="2025" class="year-input" />
+          <span>—</span>
+          <input type="number" id="tvYearTo"   value="2025" min="1970" max="2025" class="year-input" />
+        </div>
+      </div>
+      <div class="filter-group">
+        <label>🌍 Language</label>
+        <select id="tvLangSelect" class="filter-select">
+          <option value="">🌐 All Languages</option>
+          <option value="hi">🇮🇳 Hindi</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="ko">🇰🇷 Korean</option>
+          <option value="es">🇪🇸 Spanish</option>
+          <option value="ja">🇯🇵 Japanese</option>
+          <option value="ta">🎬 Tamil</option>
+          <option value="te">🎬 Telugu</option>
+        </select>
+      </div>
+      <button class="btn-primary btn-fetch" id="btnFetchTV">📺 Get Series</button>
+    </div>
+    <div class="section-header">
+      <h2 class="section-title" id="seriesTitle">Select a genre and click Get Series</h2>
+    </div>
+    <div class="movie-grid" id="seriesGrid"></div>
+    <div class="loader hidden" id="seriesLoader"><div class="spinner"></div></div>
+  </section>
+
+  <!-- ── TRENDING TAB ── -->
+  <section class="tab-pane hidden" id="tab-trending">
+    <div class="trending-top-bar">
+      <div class="media-toggle">
+        <button class="toggle-btn active" id="trendMovieBtn" data-type="movie">🎬 Movies</button>
+        <button class="toggle-btn"        id="trendTVBtn"    data-type="tv">📺 Series</button>
+      </div>
+      <select id="trendLangSelect" class="filter-select filter-select-sm">
+        <option value="">🌐 All Languages</option>
+        <option value="hi">🇮🇳 Hindi</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="ko">🇰🇷 Korean</option>
+        <option value="es">🇪🇸 Spanish</option>
+        <option value="ja">🇯🇵 Japanese</option>
+        <option value="ta">🎬 Tamil</option>
+        <option value="te">🎬 Telugu</option>
+      </select>
+    </div>
+    <div class="section-header">
+      <h2 class="section-title" id="trendTitle">🔥 Trending This Week</h2>
+      <button class="btn-ghost btn-sm" id="btnTrending">↺ Reload</button>
+    </div>
+    <div class="movie-grid" id="trendingGrid"></div>
+    <div class="loader hidden" id="trendingLoader"><div class="spinner"></div></div>
+  </section>
+
+  <!-- ── TOP RATED TAB ── -->
+  <section class="tab-pane hidden" id="tab-toprated">
+    <div class="trending-top-bar">
+      <div class="media-toggle">
+        <button class="toggle-btn active" id="topMovieBtn" data-type="movie">🎬 Movies</button>
+        <button class="toggle-btn"        id="topTVBtn"    data-type="tv">📺 Series</button>
+      </div>
+      <select id="topLangSelect" class="filter-select filter-select-sm">
+        <option value="">🌐 All Languages</option>
+        <option value="hi">🇮🇳 Hindi</option>
+        <option value="en">🇺🇸 English</option>
+        <option value="ko">🇰🇷 Korean</option>
+        <option value="es">🇪🇸 Spanish</option>
+        <option value="ja">🇯🇵 Japanese</option>
+        <option value="ta">🎬 Tamil</option>
+        <option value="te">🎬 Telugu</option>
+      </select>
+    </div>
+    <div class="filters-bar" style="margin-top:1rem">
+      <div class="filter-group">
+        <label>Year From</label>
+        <input type="number" id="trYearFrom" value="2000" min="1970" max="2025" class="year-input" />
+      </div>
+      <div class="filter-group">
+        <label>Year To</label>
+        <input type="number" id="trYearTo" value="2025" min="1970" max="2025" class="year-input" />
+      </div>
+      <button class="btn-primary btn-fetch" id="btnTopRated">🏆 Load Top Rated</button>
+    </div>
+    <div class="section-header">
+      <h2 class="section-title">🏆 Top Rated of All Time</h2>
+    </div>
+    <div class="movie-grid" id="topratedGrid"></div>
+    <div class="loader hidden" id="topratedLoader"><div class="spinner"></div></div>
+  </section>
+
+  <!-- ── SEARCH TAB ── -->
+  <section class="tab-pane hidden" id="tab-search">
+    <div class="search-hero">
+      <h2 class="search-hero-title">What do you want to watch?</h2>
+      <div class="search-options-row">
+        <div class="media-toggle">
+          <button class="toggle-btn active" id="searchMovieBtn" data-type="movie">🎬 Movies</button>
+          <button class="toggle-btn"        id="searchTVBtn"    data-type="tv">📺 Series</button>
+        </div>
+        <select id="searchLangSelect" class="filter-select filter-select-sm">
+          <option value="">🌐 All Languages</option>
+          <option value="hi">🇮🇳 Hindi</option>
+          <option value="en">🇺🇸 English</option>
+          <option value="ko">🇰🇷 Korean</option>
+          <option value="es">🇪🇸 Spanish</option>
+          <option value="ja">🇯🇵 Japanese</option>
+          <option value="ta">🎬 Tamil</option>
+          <option value="te">🎬 Telugu</option>
+        </select>
+      </div>
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" placeholder="e.g. Inception, Breaking Bad, Interstellar…" />
+        <button class="btn-primary" id="btnSearch">Search</button>
+      </div>
+    </div>
+    <div class="section-header hidden" id="searchResultsHeader">
+      <h2 class="section-title" id="searchResultsTitle"></h2>
+    </div>
+    <div class="movie-grid" id="searchGrid"></div>
+    <div class="loader hidden" id="searchLoader"><div class="spinner"></div></div>
+  </section>
+
+</main>
+
+<!-- ═══════════════════════════════
+     MOVIE DETAIL MODAL
+═══════════════════════════════ -->
+<div class="modal-overlay hidden" id="modalOverlay">
+  <div class="modal" id="movieModal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-backdrop" id="modalBackdrop"></div>
+    <div class="modal-body">
+      <img class="modal-poster" id="modalPoster" src="" alt="" />
+      <div class="modal-info">
+        <div class="modal-media-badge" id="modalMediaBadge"></div>
+        <h2 class="modal-title"    id="modalTitle"></h2>
+        <div class="modal-meta">
+          <span class="badge-rating" id="modalRating"></span>
+          <span class="badge-year"   id="modalYear"></span>
+          <span class="badge-votes"  id="modalVotes"></span>
+          <span class="badge-year"   id="modalSeasons"></span>
+          <span class="badge-lang"   id="modalLang"></span>
+        </div>
+        <p class="modal-overview" id="modalOverview"></p>
+        <div class="modal-action-row">
+          <button class="btn-primary" id="modalWhereBtn">📺 Where to Watch</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════
+     WHERE TO WATCH MODAL
+═══════════════════════════════ -->
+<div class="modal-overlay hidden" id="whereOverlay">
+  <div class="modal modal-wide" id="whereModal">
+    <button class="modal-close" id="whereClose">✕</button>
+    <div class="where-header">
+      <h2 class="where-title" id="whereTitle">📺 Where to Watch</h2>
+      <p class="where-sub" id="whereSub"></p>
+    </div>
+    <div class="where-body">
+      <div class="where-col">
+        <h3 class="where-col-title">🌐 Watch Online</h3>
+        <p class="where-col-desc">Stream directly in your browser — requires subscription or free account.</p>
+        <div class="platform-grid" id="onlinePlatforms"></div>
+      </div>
+      <div class="where-divider"></div>
+      <div class="where-col">
+        <h3 class="where-col-title">⬇️ Download & Watch Offline</h3>
+        <p class="where-col-desc">Download via torrent and watch anytime without internet.</p>
+        <div class="platform-grid" id="downloadPlatforms"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- toast -->
+<div class="toast hidden" id="toast"></div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

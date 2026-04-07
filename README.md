@@ -1,4 +1,4 @@
-# Movie Recommender System
+# Movie-Ai
 
 ## Overview
 This project is a **Movie Recommender Web Application** built using [Streamlit](https://streamlit.io/) and the [TMDb API](https://www.themoviedb.org/documentation/api). It allows users to select a movie genre and view the top 20 most popular movies in that genre, complete with posters and titles.
